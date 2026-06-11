@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VASTU — Handcrafted Indian heritage furniture, artisan brass lighting, and traditional home decor for the discerning Indian home.">
+  <title>VASTU | Indian Heritage Home Aesthetics</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar text-center py-2">
+    <p class="m-0 small-text tracking-wide">निःशुल्क शिपिंग ₹40,000 से अधिक के ऑर्डर पर &nbsp;•&nbsp; COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹40,000</p>
+  </div>
+
+  <!-- Header & Navigation -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-custom" id="mainNavbar">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand logo-text" href="#" id="brandLogo">
+        V<span>A</span>STU
+        <span class="logo-sub">Heritage Home &amp; Decor</span>
+      </a>
+      
+      <!-- Mobile Right Controls -->
+      <div class="d-flex align-items-center order-lg-last gap-3">
+        <button class="nav-icon-btn btn-search-toggle" aria-label="Search Shop" id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="nav-icon-btn position-relative" aria-label="Open Cart" id="cartToggleBtn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white" id="cartBadgeCount">0</span>
+        </button>
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="toggler-icon"></span>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-lg-4 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link active-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Darshan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Sangraha</a></li>
+          <li class="nav-item"><a class="nav-link" href="#customizer">Bespoke</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Sampark</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive Search Overlay -->
+  <div class="search-overlay d-none" id="searchOverlay">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="text-uppercase tracking-wider m-0" style="font-family: var(--font-serif); color: var(--crimson);">Search Our Collection</h5>
+        <button class="btn-close-overlay" id="closeSearchBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="input-group search-input-group">
+        <input type="text" class="form-control search-input" placeholder="Search for chairs, diyas, brass lights..." id="searchInputField">
+        <button class="btn btn-outline-dark" type="button"><i class="fa-solid fa-arrow-right-long"></i></button>
+      </div>
+      <div class="search-results mt-3" id="searchResultsContainer">
+        <div class="suggested-searches">
+          <span class="text-muted small-text me-2">Suggested:</span>
+          <a href="#" class="badge search-tag">Chair</a>
+          <a href="#" class="badge search-tag">Pendant</a>
+          <a href="#" class="badge search-tag">Ceramic</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container h-100">
+      <div class="row h-100 align-items-center">
+        <!-- Hero Text -->
+        <div class="col-lg-5 col-md-12 text-content">
+          <div class="ornament-divider mb-3">✦ ✦ ✦</div>
+          <span class="accent-tag text-uppercase tracking-wider mb-2 d-inline-block">The Art of Indian Living — वास्तु</span>
+          <h1 class="hero-title mb-4">Where <span class="gold-word">Heritage</span> Breathes &amp; Beauty Endures.</h1>
+          <p class="hero-subtitle mb-5">Curating handcrafted, heirloom-quality Indian home essentials — where Rajasthani craftsmanship meets the warmth of a traditional ghar.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#gallery" class="btn btn-premium-solid text-uppercase">Sangraha Dekhein</a>
+            <a href="#customizer" class="btn btn-premium-outline text-uppercase">Bespoke Studio</a>
+          </div>
+        </div>
+        <!-- Hero Image Frame -->
+        <div class="col-lg-7 col-md-12 mt-5 mt-lg-0 position-relative">
+          <div class="hero-image-wrapper">
+            <img src="images/vastu.png" alt="VASTU Indian Heritage Living Room" class="img-fluid hero-img" id="heroImg">
+            <div class="glass-info-card">
+              <p class="m-0 font-serif italic text-dark">"अतिथि देवो भव — The guest is God."</p>
+              <span class="small-text text-muted">— Vastu Design Studio, Jaipur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Philosophy Section -->
+  <section class="philosophy-section py-6" id="about">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-lg-8 mx-auto">
+          <span class="section-badge text-uppercase">हमारा दर्शन — Our Darshan</span>
+          <h2 class="section-title">Crafted by kaarigar, designed for generations.</h2>
+          <div class="divider mx-auto my-4" style="width:120px;"></div>
+          <p class="section-desc">We partner with master artisans (kaarigar) from Rajasthan, Jodhpur, and Moradabad — to bring you pieces that carry a century of craft wisdom into the modern Indian home.</p>
+        </div>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-md-4 text-center px-4">
+          <div class="philosophy-card">
+            <div class="icon-box mb-4">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h4 class="h5 mb-3">Sustainably Sourced Sheesham</h4>
+            <p class="text-muted small-text">We use FSC-certified sheesham (Indian rosewood), natural jute, and traditional terracotta clay — materials that have graced Indian homes for centuries.</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center px-4">
+          <div class="philosophy-card">
+            <div class="icon-box mb-4">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <h4 class="h5 mb-3">Vastu-Inspired Design</h4>
+            <p class="text-muted small-text">Every piece honours the ancient science of Vastu Shastra — balancing energy, proportion, and beauty so your home resonates with harmony and abundance.</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center px-4">
+          <div class="philosophy-card">
+            <div class="icon-box mb-4">
+              <i class="fa-solid fa-hands-holding"></i>
+            </div>
+            <h4 class="h5 mb-3">Kaarigar Mastery</h4>
+            <p class="text-muted small-text">Hand-carved, hand-beaten, and hand-fired in small batches. Our craftspeople carry traditions passed down through seven generations — no two pieces are alike.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Product Gallery Section -->
+  <section class="gallery-section py-6" id="gallery">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-md-6">
+          <span class="section-badge text-uppercase">संग्रह — Sangraha</span>
+          <h2 class="section-title text-start mb-0">Curated Heritage Collection</h2>
+        </div>
+        <div class="col-md-6 mt-4 mt-md-0 d-flex justify-content-md-end">
+          <div class="filter-btn-group" id="filterButtonGroup">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="furniture">Furniture</button>
+            <button class="filter-btn" data-filter="lighting">Lighting</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="productsGrid">
+        <!-- Product 1: Sofa -->
+        <div class="col-lg-4 col-md-6 product-card-wrapper" data-category="furniture">
+          <div class="product-card">
+            <div class="product-img-container">
+              <img src="images/sofa.webp" alt="VASTU Haveli Sectional Sofa Set" class="product-img">
+              <div class="product-badge bg-accent">Bestseller</div>
+              <div class="product-actions-overlay">
+                <button class="btn btn-quick-view" data-product-id="1"><i class="fa-regular fa-eye"></i> Quick View</button>
+                <button class="btn btn-add-cart-overlay" data-product-id="1"><i class="fa-solid fa-plus"></i> Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-info mt-3 px-1">
+              <span class="product-category text-muted small-text uppercase">Furniture</span>
+              <h3 class="product-title mt-1 mb-2">Haveli Curved Sectional Sofa</h3>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹72,000</span>
+                <div class="product-rating">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                  <span class="rating-text">(42)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Light -->
+        <div class="col-lg-4 col-md-6 product-card-wrapper" data-category="lighting">
+          <div class="product-card">
+            <div class="product-img-container">
+              <img src="images/light.webp" alt="Handbeaten Brass Dome Pendant" class="product-img">
+              <div class="product-actions-overlay">
+                <button class="btn btn-quick-view" data-product-id="2"><i class="fa-regular fa-eye"></i> Quick View</button>
+                <button class="btn btn-add-cart-overlay" data-product-id="2"><i class="fa-solid fa-plus"></i> Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-info mt-3 px-1">
+              <span class="product-category text-muted small-text uppercase">Lighting</span>
+              <h3 class="product-title mt-1 mb-2">Moradabad Beaten Brass Pendant</h3>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹7000</span>
+                <div class="product-rating">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span class="rating-text">(18)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Flower Pot / Ceramic -->
+        <div class="col-lg-4 col-md-6 product-card-wrapper" data-category="accessories">
+          <div class="product-card">
+            <div class="product-img-container">
+              <img src="images/flower pot.jpg" alt="Terracotta Mitti Uruli Planter" class="product-img">
+              <div class="product-actions-overlay">
+                <button class="btn btn-quick-view" data-product-id="3"><i class="fa-regular fa-eye"></i> Quick View</button>
+                <button class="btn btn-add-cart-overlay" data-product-id="3"><i class="fa-solid fa-plus"></i> Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-info mt-3 px-1">
+              <span class="product-category text-muted small-text uppercase">Accessories</span>
+              <h3 class="product-title mt-1 mb-2">Khurja Mitti Terracotta Uruli</h3>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹1900</span>
+                <div class="product-rating">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                  <span class="rating-text">(31)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Customizer Section -->
+  <section class="customizer-section py-6" id="customizer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-12 text-center position-relative">
+          <div class="customizer-image-box">
+            <img src="images/chair.png" alt="VASTU Bespoke Heritage Chair" class="img-fluid customizer-main-img" id="customizerImg">
+            <div class="pulse-indicator" style="top: 35%; left: 50%;" data-bs-toggle="tooltip" title="Hand-carved Sheesham Wood Frame"></div>
+            <div class="pulse-indicator" style="top: 85%; left: 55%;" data-bs-toggle="tooltip" title="Handwoven Banarasi Silk Upholstery"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12 mt-5 mt-lg-0 px-lg-5">
+          <span class="section-badge text-uppercase">Bespoke Studio — विशेष</span>
+          <h2 class="customizer-title font-serif mt-2 mb-3">Personalise Your Heritage Piece</h2>
+          <p class="text-muted mb-4" style="font-family: var(--font-sans);">Choose your upholstery and wood finish. Our Jaipur kaarigar will craft your chair within 3–4 weeks, with your initials carved into the frame.</p>
+          
+          <div class="divider mb-4"></div>
+
+          <div class="option-group mb-4">
+            <label class="option-label text-uppercase tracking-wider small-text mb-3 d-block fw-bold">Select Material &amp; Finish</label>
+            <div class="d-flex gap-3 flex-wrap" id="materialOptions">
+              <button class="material-btn active" data-material="ivory" data-price="72000" data-title="Ivory Brocade Heritage Chair" data-desc="Opulent ivory Banarasi brocade upholstery over a hand-carved sheesham wood frame, finished in natural teak oil. A timeless throne for the modern Indian home." data-image="images/chair.png">
+                <span class="color-dot" style="background-color: #E6E1D9;"></span>
+                <span class="btn-text">Ivory Brocade / Sheesham</span>
+              </button>
+              <button class="material-btn" data-material="crimson" data-price="84000" data-title="Crimson Silk Royal Chair" data-desc="Rich crimson Kanjivaram silk upholstery with hand-beaten gold-tone nailhead trim, supported by a dark walnut-finished rosewood frame with intricate jali carvings." data-image="images/rosewood.jpg">
+                <span class="color-dot" style="background-color: #8B1A1A;"></span>
+                <span class="btn-text">Crimson Silk / Rosewood</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="spec-sheet p-4 mb-4">
+            <h5 class="spec-title h6 mb-3 text-uppercase tracking-wider" id="specTitle">Ivory Brocade Heritage Chair</h5>
+            <p class="spec-desc small-text text-muted mb-3" id="specDesc">Opulent ivory Banarasi brocade upholstery over a hand-carved sheesham wood frame, finished in natural teak oil. A timeless throne for the modern Indian home.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="small-text text-muted text-uppercase">Delivery</span>
+                <p class="m-0 fw-bold text-dark small-text">Crafted in 3–4 Weeks</p>
+              </div>
+              <div>
+                <span class="small-text text-muted text-uppercase">Bespoke Price</span>
+                <p class="m-0 price-text fw-bold accent-color h4" id="specPrice">₹72,000</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-premium-solid w-100 py-3 text-uppercase" id="btnCustomizerAddToCart">
+            <i class="fa-solid fa-plus me-2"></i> Add Custom Order to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Carousel -->
+  <section class="testimonial-section py-6 text-center position-relative">
+    <div class="container">
+      <span class="section-badge text-uppercase">प्रशंसापत्र — Reviews</span>
+      <h2 class="section-title mb-5">Voices from Our Ghar</h2>
+      
+      <div id="testimonialCarousel" class="carousel slide testimonial-carousel-container" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="testimonial-content px-4 px-md-5">
+              <div class="rating-stars mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote class="blockquote-text font-serif italic mb-4">
+                "The Haveli Sofa is the pride of our drawing room. Every guest asks where we got it. The craftsmanship reminds me of my grandmother's home in Jodhpur."
+              </blockquote>
+              <cite class="cite-author text-uppercase tracking-wider small-text fw-bold">— PRIYA SHARMA, DELHI</cite>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <div class="testimonial-content px-4 px-md-5">
+              <div class="rating-stars mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <blockquote class="blockquote-text font-serif italic mb-4">
+                "The Moradabad brass pendant transformed our pooja room. The warm golden glow and the hand-beaten texture are absolutely divine. Truly heirloom quality."
+              </blockquote>
+              <cite class="cite-author text-uppercase tracking-wider small-text fw-bold">— ARJUN MEHTA, MUMBAI</cite>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <div class="testimonial-content px-4 px-md-5">
+              <div class="rating-stars mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <blockquote class="blockquote-text font-serif italic mb-4">
+                "The Khurja terracotta planters are stunning. Two are in my balcony, one in the kitchen. Each one slightly different — that imperfection is the beauty of true handmade art."
+              </blockquote>
+              <cite class="cite-author text-uppercase tracking-wider small-text fw-bold">— KAVITHA NAIR, BENGALURU</cite>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon-custom" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon-custom" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+        
+        <div class="carousel-indicators-custom">
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Newsletter Section -->
+  <section class="contact-section py-6" id="contact">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Inquiry Form -->
+        <div class="col-lg-7 col-md-12">
+          <span class="section-badge text-uppercase">संपर्क करें — Sampark</span>
+          <h2 class="section-title text-start mb-3">Speak with Our Design Partner</h2>
+          <p class="text-muted mb-4" style="font-family:var(--font-sans);">Questions about dimensions, custom carving, or bulk corporate gifting orders? Our design advisors are based in Jaipur and Mumbai. We respond within 24 hours.</p>
+          
+          <form id="inquiryForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating floating-custom">
+                  <input type="text" class="form-control" id="inquiryName" placeholder="Your Full Name" required>
+                  <label for="inquiryName">Your Full Name</label>
+                  <div class="invalid-feedback">Please enter your name (minimum 2 characters).</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating floating-custom">
+                  <input type="email" class="form-control" id="inquiryEmail" placeholder="email@domain.com" required>
+                  <label for="inquiryEmail">Email Address</label>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating floating-custom">
+                  <select class="form-select" id="inquirySubject" required>
+                    <option value="" disabled selected>Select an option...</option>
+                    <option value="custom">Bespoke Furniture Order</option>
+                    <option value="order">Order Tracking &amp; Status</option>
+                    <option value="gifting">Corporate Gifting &amp; Bulk Orders</option>
+                    <option value="other">General Decor Query</option>
+                  </select>
+                  <label for="inquirySubject">Topic of Interest</label>
+                  <div class="invalid-feedback">Please select a topic of interest.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating floating-custom">
+                  <textarea class="form-control" id="inquiryMessage" placeholder="Your Message" style="height: 140px" required></textarea>
+                  <label for="inquiryMessage">How can we enrich your space?</label>
+                  <div class="invalid-feedback">Please type your inquiry message (minimum 10 characters).</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-premium-solid w-100 py-3 text-uppercase position-relative" id="btnInquirySubmit">
+                  <span class="btn-text">Submit Design Inquiry</span>
+                  <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="inquirySpinner"></span>
+                </button>
+              </div>
+            </div>
+          </form>
+          
+          <div class="success-banner d-none mt-3 p-4 text-center bg-success-light" id="inquirySuccessBanner">
+            <i class="fa-solid fa-circle-check text-success-icon fs-2 mb-2"></i>
+            <h5 class="m-0 text-success">Inquiry Received — धन्यवाद!</h5>
+            <p class="m-0 small-text text-muted mt-1">Our design pandit will be in touch within 24 hours.</p>
+          </div>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="col-lg-5 col-md-12">
+          <div class="newsletter-card p-5 h-100 border-radius-premium d-flex flex-column justify-content-center">
+            <span class="accent-tag text-uppercase mb-2">Vastu Patrika — Newsletter</span>
+            <h3 class="font-serif mb-3">Join the Parampara</h3>
+            <p class="text-muted small-text mb-4" style="font-family:var(--font-sans);">Receive curated home ideas, stories of master kaarigars, invitations to our seasonal melas, and first access to limited festive collections.</p>
+            
+            <form id="newsletterForm" novalidate>
+              <div class="mb-3">
+                <div class="input-group search-input-group">
+                  <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email for Newsletter" id="newsletterEmailInput" required>
+                  <button class="btn btn-dark-custom text-uppercase" type="submit" id="btnNewsletterSubmit">
+                    <span class="btn-text">Join</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="newsletterSpinner"></span>
+                  </button>
+                </div>
+                <div class="invalid-feedback mt-2" id="newsletterFeedback">Please enter a valid email address.</div>
+              </div>
+            </form>
+
+            <div class="success-banner d-none mt-3 p-3 text-center bg-success-light" id="newsletterSuccessBanner">
+              <i class="fa-solid fa-envelope-circle-check text-success-icon fs-3 mb-2"></i>
+              <h6 class="m-0 text-success">Welcome to the Parampara!</h6>
+              <p class="m-0 small-text text-muted mt-1">Enjoy 10% off your first order. Promo code sent to your inbox!</p>
+            </div>
+            
+            <div class="divider my-4"></div>
+            <div class="journal-stats d-flex gap-4">
+              <div>
+                <span class="h4 font-serif text-dark m-0">1.5L+</span>
+                <p class="text-muted small-text m-0" style="font-family:var(--font-sans);">Subscribers</p>
+              </div>
+              <div>
+                <span class="h4 font-serif text-dark m-0">4.9/5</span>
+                <p class="text-muted small-text m-0" style="font-family:var(--font-sans);">Customer Rating</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Slide-out Drawer -->
+  <div class="offcanvas offcanvas-end cart-drawer-custom" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom py-4">
+      <h5 class="offcanvas-title tracking-wider text-uppercase m-0" id="cartDrawerLabel" style="font-family:var(--font-serif); color: var(--crimson);">Your Bag (<span id="cartDrawerCount">0</span>)</h5>
+      <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div class="empty-cart-state text-center py-5 px-4 flex-grow-1 d-flex flex-column justify-content-center align-items-center" id="emptyCartState">
+        <i class="fa-solid fa-bag-shopping fs-1 mb-3" style="color: var(--gold);"></i>
+        <h5 class="mb-2" style="font-family: var(--font-serif);">Your Bag is Empty</h5>
+        <p class="text-muted small-text mb-4">Add some heritage pieces to bring the warmth of Indian craft into your home.</p>
+        <button class="btn btn-premium-solid text-uppercase" data-bs-dismiss="offcanvas">Continue Browsing</button>
+      </div>
+
+      <div class="cart-items-list flex-grow-1 p-4 d-none" id="cartItemsContainer"></div>
+
+      <div class="cart-drawer-footer border-top p-4 bg-light-cream mt-auto d-none" id="cartFooterContainer">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small-text text-muted text-uppercase">Subtotal</span>
+          <span class="subtotal-price text-dark fw-bold" id="cartSubtotal">₹0</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small-text text-muted text-uppercase">Estimated Shipping</span>
+          <span class="shipping-price text-dark fw-bold" id="cartShipping">FREE</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="small-text text-muted text-uppercase">GST (18%)</span>
+          <span class="tax-price text-dark fw-bold" id="cartTax">₹0</span>
+        </div>
+        <div class="divider mb-3"></div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="fw-bold text-uppercase">Grand Total</span>
+          <span class="grand-total-price h4 fw-bold" style="color: var(--crimson);" id="cartGrandTotal">₹0</span>
+        </div>
+        <button class="btn btn-premium-solid w-100 py-3 text-uppercase" id="btnCheckout">
+          Proceed to Checkout <i class="fa-solid fa-arrow-right-long ms-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-radius-premium">
+        <div class="modal-header border-0 pb-0 justify-content-end">
+          <button type="button" class="btn-close-modal" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body p-4 pt-0">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <img src="" alt="" class="img-fluid modal-product-img border-radius-premium" id="modalProductImg">
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0 px-md-4">
+              <span class="modal-product-category text-muted small-text text-uppercase" id="modalProductCategory">Category</span>
+              <h4 class="modal-product-title font-serif mt-1 mb-2" id="modalProductTitle">Product Title</h4>
+              <p class="modal-product-price fs-5 fw-bold mb-3" id="modalProductPrice">₹0</p>
+              <div class="divider mb-3"></div>
+              <p class="modal-product-desc small-text text-muted mb-4" id="modalProductDesc"></p>
+              <div class="qty-selector-container d-flex align-items-center gap-3 mb-4">
+                <span class="small-text text-muted text-uppercase">Quantity</span>
+                <div class="qty-counter d-flex align-items-center">
+                  <button class="qty-btn" id="modalQtyMinus"><i class="fa-solid fa-minus"></i></button>
+                  <input type="number" class="qty-input" value="1" min="1" id="modalQtyInput" readonly>
+                  <button class="qty-btn" id="modalQtyPlus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+              <button class="btn btn-premium-solid w-100 py-3 text-uppercase" id="modalAddToCartBtn">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Success Modal -->
+  <div class="modal fade" id="checkoutSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-radius-premium p-4 text-center">
+        <div class="modal-body py-4">
+          <div class="success-icon-wrapper mb-4">
+            <i class="fa-solid fa-circle-check text-success fs-1"></i>
+          </div>
+          <h4 class="font-serif mb-2">Order Confirmed! — शुभ हो</h4>
+          <p class="text-muted small-text mb-4">Thank you for your order. Our kaarigar will begin crafting your piece with care. A receipt has been sent to your email.</p>
+          <div class="order-summary-box p-3 bg-light-cream border-radius-premium mb-4">
+            <div class="d-flex justify-content-between mb-1 small-text">
+              <span class="text-muted">Order ID:</span>
+              <span class="fw-bold text-dark" id="successOrderId">VST-489274</span>
+            </div>
+            <div class="d-flex justify-content-between small-text">
+              <span class="text-muted">Amount Paid:</span>
+              <span class="fw-bold text-dark" id="successOrderAmount">₹0</span>
+            </div>
+          </div>
+          <button class="btn btn-premium-solid w-100 py-3 text-uppercase" data-bs-dismiss="modal">Continue Exploring</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-section py-6" id="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h4 class="footer-logo tracking-widest mb-4">V<span>A</span>STU</h4>
+          <p class="small-text mb-4">VASTU brings the soul of Indian craftsmanship into the modern home. Our master kaarigars from Rajasthan, Jodhpur, and Moradabad create heirloom pieces that carry centuries of heritage.</p>
+          <div class="footer-socials d-flex gap-3">
+            <a href="#" aria-label="Instagram" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest" class="social-link"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title text-uppercase tracking-wider small-text mb-4">Collections</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#gallery">Sheesham Sofas</a></li>
+            <li><a href="#gallery">Heritage Lounge Chairs</a></li>
+            <li><a href="#gallery">Brass Pendant Lights</a></li>
+            <li><a href="#gallery">Terracotta Ceramics</a></li>
+            <li><a href="#gallery">Handloom Dhurries</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title text-uppercase tracking-wider small-text mb-4">Support</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#contact">Contact Designer</a></li>
+            <li><a href="#">Shipping &amp; Delivery</a></li>
+            <li><a href="#">Returns &amp; Exchanges</a></li>
+            <li><a href="#">Kaarigar Stories</a></li>
+            <li><a href="#">Care &amp; Maintenance</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h5 class="footer-title text-uppercase tracking-wider small-text mb-4">Vastu Design Studio</h5>
+          <p class="small-text mb-2"><i class="fa-solid fa-location-dot me-2"></i>14, Govind Marg, C-Scheme, Jaipur, Rajasthan 302 001</p>
+          <p class="small-text mb-2"><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+          <p class="small-text mb-4"><i class="fa-solid fa-envelope me-2"></i>namaste@vastuhome.in</p>
+          <span class="badge border py-2 px-3 tracking-wider text-uppercase small-text" style="border-color: #2A1800 !important; color: var(--gold);">B2B &amp; Gifting Programs Available</span>
+        </div>
+      </div>
+      
+      <div class="divider my-5 border-secondary-subtle"></div>
+      
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="small-text m-0">&copy; 2026 VASTU Heritage Home. All rights reserved. Made with ♥ in Bharat.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <span class="small-text me-3" style="color:#554030;">Privacy Policy</span>
+          <span class="small-text" style="color:#554030;">Terms of Service</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom App JS -->
+  <script src="script.js"></script>
+</body>
+</html>
